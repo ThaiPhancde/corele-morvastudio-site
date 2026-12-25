@@ -697,7 +697,6 @@ html:not(.js) :is(.add, .buy-bar) { display: none; }
 @media (max-width: 799px) {
   html:not(.js) .banner { flex-wrap: wrap; padding-top: .5rem; }
   .bag-button { font-size: .9375rem; }
-  .joined .bag-button { max-width: 5.25rem; white-space: normal; line-height: 1.2; text-align: right; }
   /* the top, its name, its price and the way to join on the first screen */
   .page-product .crumbs { display: none; }
   .slide { height: min(70vw, 28svh); }
