@@ -27,11 +27,11 @@ if(top){top.style.viewTransitionName="top";t.finished.catch(()=>{}).then(()=>{to
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..500,100;1,9..144,300..500,100&amp;display=swap">
-<link rel="stylesheet" href="assets/styles.css?v=1ce402e3">
-<link rel="stylesheet" href="assets/khoi.css?v=1ce402e3">
-<script src="assets/app.js?v=1ce402e3" defer></script>
-<script src="assets/scene.js?v=1ce402e3" defer></script>
-<script src="assets/khoi.js?v=1ce402e3" defer></script>
+<link rel="stylesheet" href="assets/styles.css?v=e427b3fa">
+<link rel="stylesheet" href="assets/khoi.css?v=e427b3fa">
+<script src="assets/app.js?v=e427b3fa" defer></script>
+<script src="assets/scene.js?v=e427b3fa" defer></script>
+<script src="assets/khoi.js?v=e427b3fa" defer></script>
 </head>
 <body class="page-product">
 <a class="skip" href="#main">Skip to content</a>
@@ -49,8 +49,8 @@ if(top){top.style.viewTransitionName="top";t.finished.catch(()=>{}).then(()=>{to
 <div class="buy" data-buy id="buy">
 <h1>Women&#x27;s <span class="nb">Cashmere-Blend</span> Thermal Top</h1>
 <p class="subtitle">Second-skin warmth in an ultralight <span class="nb">95 GSM</span> layer</p>
-<p class="price">$29.00</p>
-<p class="tiers">2 tops: $27 each. 3 or more: $25 each.</p>
+<p class="price">$29.00 <span class="ship">+ $15 shipping</span></p>
+<p class="tiers">2 tops: $27 each. 3 or more: $25 each. <span>Shipping is free for 2 or more.</span></p>
 <fieldset class="field" aria-describedby="color-message"><legend>Color<span id="color-name"></span></legend><div class="colors-row swatches" style="--row:6;--half:6"><label class="color-choice"><input type="radio" name="color" value="Caviar Black" data-key="black" autocomplete="off"><i style="background:#1c1c1e"></i><span>Caviar Black</span></label><label class="color-choice"><input type="radio" name="color" value="Muted Mint" data-key="mint" autocomplete="off"><i style="background:#cfe3d8"></i><span>Muted Mint</span></label><label class="color-choice"><input type="radio" name="color" value="Pastel Blue" data-key="blue" autocomplete="off"><i style="background:#cfdfec"></i><span>Pastel Blue</span></label><label class="color-choice"><input type="radio" name="color" value="Cabernet" data-key="cabernet" autocomplete="off"><i style="background:#502029"></i><span>Cabernet</span></label><label class="color-choice"><input type="radio" name="color" value="Dachshund" data-key="dachshund" autocomplete="off"><i style="background:#634a3b"></i><span>Dachshund</span></label><label class="color-choice"><input type="radio" name="color" value="Cerise" data-key="cerise" autocomplete="off"><i style="background:#871344"></i><span>Cerise</span></label><label class="color-choice"><input type="radio" name="color" value="Vanilla Custard" data-key="vanilla" autocomplete="off"><i style="background:#f4eac9"></i><span>Vanilla Custard</span></label><label class="color-choice"><input type="radio" name="color" value="Blackberry Wine" data-key="blackberry" autocomplete="off"><i style="background:#3e283d"></i><span>Blackberry Wine</span></label><label class="color-choice"><input type="radio" name="color" value="Olive" data-key="olive" autocomplete="off"><i style="background:#48462d"></i><span>Olive</span></label><label class="color-choice"><input type="radio" name="color" value="Savvy Red" data-key="red" autocomplete="off"><i style="background:#831124"></i><span>Savvy Red</span></label><label class="color-choice"><input type="radio" name="color" value="Festival Bloom" data-key="bloom" autocomplete="off"><i style="background:#f2ddde"></i><span>Festival Bloom</span></label><script>corele.sort(document.currentScript)</script></div><p class="size-message" id="color-message" role="alert"></p></fieldset>
 <fieldset class="field sizes" aria-describedby="product-size-message"><legend>Size</legend><a class="size-guide" href="size-guide.html">Size guide</a><div class="sizes-row"><label class="size-choice"><input type="radio" name="product-size" value="S" autocomplete="off"><span>S</span></label><label class="size-choice"><input type="radio" name="product-size" value="M" autocomplete="off"><span>M</span></label><label class="size-choice"><input type="radio" name="product-size" value="L" autocomplete="off"><span>L</span></label><label class="size-choice"><input type="radio" name="product-size" value="XL" autocomplete="off"><span>XL</span></label></div><p class="size-message" id="product-size-message" role="alert"></p></fieldset>
 <button type="button" class="button add" data-add id="add">Add to my order</button>
@@ -167,7 +167,7 @@ if(top){top.style.viewTransitionName="top";t.finished.catch(()=>{}).then(()=>{to
 <ul class="order-lines" id="order-lines"></ul>
 <p id="order-again" hidden>Sent with the same email or phone, this order replaces your earlier reservation.</p>
 <p id="order-empty">Your order is empty.</p>
-<div class="order-sum" id="order-sum" hidden><p id="order-total" aria-live="polite"></p><p>2 tops: $27 each. 3 or more: $25 each.</p><p>Nothing to pay today.</p></div>
+<div class="order-sum" id="order-sum" hidden><p id="order-total" aria-live="polite"></p><p>2 tops: $27 each. 3 or more: $25 each. <span>Shipping is free for 2 or more.</span></p><p>Nothing to pay today.</p></div>
 <p class="size-message" id="order-message" role="alert"></p>
 <a class="button ghost" id="order-more" href="product.html">Choose a color</a>
 <button type="button" class="button" id="order-next" hidden>Continue</button>
@@ -198,6 +198,6 @@ if(top){top.style.viewTransitionName="top";t.finished.catch(()=>{}).then(()=>{to
 <form method="dialog"><button class="button">Keep looking</button></form>
 </div>
 </dialog>
-<script type="application/json" id="product-data">{"colors": {"black": "Caviar Black", "mint": "Muted Mint", "blue": "Pastel Blue", "cabernet": "Cabernet", "dachshund": "Dachshund", "cerise": "Cerise", "vanilla": "Vanilla Custard", "blackberry": "Blackberry Wine", "olive": "Olive", "red": "Savvy Red", "bloom": "Festival Bloom"}, "sizes": ["S", "M", "L", "XL"], "prices": [29, 27, 25], "max": 10, "endpoint": "https://script.google.com/macros/s/AKfycbzTR-Sq3g-3cYUJm4UdL8QEraN7DQ7qmATQ-IeklNwBSGxaWKsJM4owdLFWVteAcp_7JA/exec", "pixel": ""}</script>
+<script type="application/json" id="product-data">{"colors": {"black": "Caviar Black", "mint": "Muted Mint", "blue": "Pastel Blue", "cabernet": "Cabernet", "dachshund": "Dachshund", "cerise": "Cerise", "vanilla": "Vanilla Custard", "blackberry": "Blackberry Wine", "olive": "Olive", "red": "Savvy Red", "bloom": "Festival Bloom"}, "sizes": ["S", "M", "L", "XL"], "prices": [29, 27, 25], "ship": 15, "max": 10, "endpoint": "https://script.google.com/macros/s/AKfycbzTR-Sq3g-3cYUJm4UdL8QEraN7DQ7qmATQ-IeklNwBSGxaWKsJM4owdLFWVteAcp_7JA/exec", "pixel": ""}</script>
 </body>
 </html>

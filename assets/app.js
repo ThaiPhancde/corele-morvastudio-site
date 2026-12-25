@@ -4,7 +4,7 @@
   const root = document.documentElement;
   const $ = (selector, from = document) => from.querySelector(selector);
   const $$ = (selector, from = document) => [...from.querySelectorAll(selector)];
-  const { colors, sizes, prices, max, endpoint, pixel } = JSON.parse($("#product-data").textContent);
+  const { colors, sizes, prices, ship, max, endpoint, pixel } = JSON.parse($("#product-data").textContent);
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
   const moving = () => !calm.matches && !root.classList.contains("still");
   const { tab, visitor, see } = window.corele; // tab(name) reads, tab(name, value) writes; undefined where storage is blocked
@@ -84,7 +84,7 @@
   };
   const sum = (list) => {
     const n = tops(list);
-    return `${n} ${n === 1 ? "top" : `tops · $${each(n)} each`} · $${n * each(n)} total`;
+    return n === 1 ? `1 top · $${each(1)} + $${ship} shipping · $${each(1) + ship} total` : `${n} tops · $${each(n)} each · $${n * each(n)} total, shipping free`;
   };
   // </order math>
   const stored = (text) => { try { return tidy(JSON.parse(text)); } catch { return []; } };

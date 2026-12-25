@@ -30,11 +30,11 @@ d.classList.add("d3-playing");setTimeout(()=>d.classList.remove("d3-playing"),14
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..500,100;1,9..144,300..500,100&amp;display=swap">
-<link rel="stylesheet" href="assets/styles.css?v=1ce402e3">
-<link rel="stylesheet" href="assets/khoi.css?v=1ce402e3">
-<script src="assets/app.js?v=1ce402e3" defer></script>
-<script src="assets/scene.js?v=1ce402e3" defer></script>
-<script src="assets/khoi.js?v=1ce402e3" defer></script>
+<link rel="stylesheet" href="assets/styles.css?v=e427b3fa">
+<link rel="stylesheet" href="assets/khoi.css?v=e427b3fa">
+<script src="assets/app.js?v=e427b3fa" defer></script>
+<script src="assets/scene.js?v=e427b3fa" defer></script>
+<script src="assets/khoi.js?v=e427b3fa" defer></script>
 </head>
 <body class="page-index">
 <div class="d3-intro wash-black" id="d3-intro"><div class="d3-space" aria-hidden="true"><p class="d3-word">CORÈLE</p><p class="d3-word" data-tone="black" data-start>Caviar Black</p><figure class="d3-shot" data-tone="black" style="--x:-25vw;--y:0vh;--ry:14deg;--w:31vw"><img draggable="false" src="assets/img/worn-black-06.webp" alt="" width="1200" height="1200" style="object-position:45% 35%" loading="lazy" decoding="async"></figure><figure class="d3-shot wide" data-tone="black" style="--x:21vw;--y:1vh;--ry:-11deg;--w:40vw"><img draggable="false" src="assets/img/worn-black-07.webp" alt="" width="1536" height="1024" style="object-position:40% 40%" loading="lazy" decoding="async"></figure><p class="d3-word" data-tone="mint" data-start>Muted Mint</p><figure class="d3-shot" data-tone="mint" style="--x:-26vw;--y:0vh;--ry:15deg;--w:25vw"><img draggable="false" src="assets/img/worn-mint-03.webp" alt="" width="800" height="1200" style="object-position:50% 30%" loading="lazy" decoding="async"></figure><figure class="d3-shot" data-tone="mint" style="--x:25vw;--y:0vh;--ry:-13deg;--w:28vw"><img draggable="false" src="assets/img/worn-mint-12.webp" alt="" width="960" height="1200" style="object-position:50% 30%" loading="lazy" decoding="async"></figure><p class="d3-word" data-tone="blue" data-start>Pastel Blue</p><figure class="d3-shot" data-tone="blue" style="--x:-26vw;--y:0vh;--ry:15deg;--w:27vw"><img draggable="false" src="assets/img/worn-blue-08.webp" alt="" width="900" height="1200" style="object-position:50% 22%" loading="lazy" decoding="async"></figure><figure class="d3-shot" data-tone="blue" style="--x:25vw;--y:0vh;--ry:-15deg;--w:28vw"><img draggable="false" src="assets/img/worn-blue-05.webp" alt="" width="900" height="1200" style="object-position:50% 25%" loading="lazy" decoding="async"></figure></div>
@@ -163,7 +163,7 @@ Is it see-through?
 <ul class="order-lines" id="order-lines"></ul>
 <p id="order-again" hidden>Sent with the same email or phone, this order replaces your earlier reservation.</p>
 <p id="order-empty">Your order is empty.</p>
-<div class="order-sum" id="order-sum" hidden><p id="order-total" aria-live="polite"></p><p>2 tops: $27 each. 3 or more: $25 each.</p><p>Nothing to pay today.</p></div>
+<div class="order-sum" id="order-sum" hidden><p id="order-total" aria-live="polite"></p><p>2 tops: $27 each. 3 or more: $25 each. <span>Shipping is free for 2 or more.</span></p><p>Nothing to pay today.</p></div>
 <p class="size-message" id="order-message" role="alert"></p>
 <a class="button ghost" id="order-more" href="product.html">Choose a color</a>
 <button type="button" class="button" id="order-next" hidden>Continue</button>
@@ -194,6 +194,6 @@ Is it see-through?
 <form method="dialog"><button class="button">Keep looking</button></form>
 </div>
 </dialog>
-<script type="application/json" id="product-data">{"colors": {"black": "Caviar Black", "mint": "Muted Mint", "blue": "Pastel Blue", "cabernet": "Cabernet", "dachshund": "Dachshund", "cerise": "Cerise", "vanilla": "Vanilla Custard", "blackberry": "Blackberry Wine", "olive": "Olive", "red": "Savvy Red", "bloom": "Festival Bloom"}, "sizes": ["S", "M", "L", "XL"], "prices": [29, 27, 25], "max": 10, "endpoint": "https://script.google.com/macros/s/AKfycbzTR-Sq3g-3cYUJm4UdL8QEraN7DQ7qmATQ-IeklNwBSGxaWKsJM4owdLFWVteAcp_7JA/exec", "pixel": ""}</script>
+<script type="application/json" id="product-data">{"colors": {"black": "Caviar Black", "mint": "Muted Mint", "blue": "Pastel Blue", "cabernet": "Cabernet", "dachshund": "Dachshund", "cerise": "Cerise", "vanilla": "Vanilla Custard", "blackberry": "Blackberry Wine", "olive": "Olive", "red": "Savvy Red", "bloom": "Festival Bloom"}, "sizes": ["S", "M", "L", "XL"], "prices": [29, 27, 25], "ship": 15, "max": 10, "endpoint": "https://script.google.com/macros/s/AKfycbzTR-Sq3g-3cYUJm4UdL8QEraN7DQ7qmATQ-IeklNwBSGxaWKsJM4owdLFWVteAcp_7JA/exec", "pixel": ""}</script>
 </body>
 </html>

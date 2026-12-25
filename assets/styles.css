@@ -859,6 +859,9 @@ html:not(.js) .wheel-steps { display: none; }
 }
 /* collection: which of the three the ring is showing now; showing is not choosing, so the radios stay free */
 :is(html[data-color="black"] [data-key="black"], html[data-color="mint"] [data-key="mint"], html[data-color="blue"] [data-key="blue"]):is(.d3-ring input) ~ span { font-weight: 650; text-decoration: underline; text-underline-offset: .3em; }
+.price .ship { font-size: 1rem; font-weight: 500; letter-spacing: 0; color: var(--ink-soft); }
+.tiers span, .order-sum span { display: inline-block; } /* the sentence about shipping keeps to one line */
+@media (max-width: 799px) { .buy .tiers { margin-bottom: -.625rem; } } /* room for the line about shipping: the button stays on the first screen */
 .wash-cabernet, :is(html.js[data-color="cabernet"], html:not(.js):has([data-key="cabernet"]:checked)) { --wash: #d8cbc7; --wash-light: #e9e1da; }
 :is(html.js[data-color="cabernet"], html:not(.js):has([data-key="cabernet"]:checked)) .stack [data-key="cabernet"] { opacity: 1; visibility: visible; }
 :is(html.js[data-color="cabernet"], html:not(.js):has([data-key="cabernet"]:checked)) :is(.slide, .thumbs li):not(.cut, :nth-child(3)) { display: none; }

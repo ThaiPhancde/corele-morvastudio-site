@@ -26,8 +26,8 @@ if(top){top.style.viewTransitionName="top";t.finished.catch(()=>{}).then(()=>{to
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..500,100;1,9..144,300..500,100&amp;display=swap">
-<link rel="stylesheet" href="assets/styles.css?v=1ce402e3">
-<script src="assets/app.js?v=1ce402e3" defer></script>
+<link rel="stylesheet" href="assets/styles.css?v=e427b3fa">
+<script src="assets/app.js?v=e427b3fa" defer></script>
 </head>
 <body class="page-contact">
 <a class="skip" href="#main">Skip to content</a>
@@ -68,7 +68,7 @@ if(top){top.style.viewTransitionName="top";t.finished.catch(()=>{}).then(()=>{to
 <ul class="order-lines" id="order-lines"></ul>
 <p id="order-again" hidden>Sent with the same email or phone, this order replaces your earlier reservation.</p>
 <p id="order-empty">Your order is empty.</p>
-<div class="order-sum" id="order-sum" hidden><p id="order-total" aria-live="polite"></p><p>2 tops: $27 each. 3 or more: $25 each.</p><p>Nothing to pay today.</p></div>
+<div class="order-sum" id="order-sum" hidden><p id="order-total" aria-live="polite"></p><p>2 tops: $27 each. 3 or more: $25 each. <span>Shipping is free for 2 or more.</span></p><p>Nothing to pay today.</p></div>
 <p class="size-message" id="order-message" role="alert"></p>
 <a class="button ghost" id="order-more" href="product.html">Choose a color</a>
 <button type="button" class="button" id="order-next" hidden>Continue</button>
@@ -99,6 +99,6 @@ if(top){top.style.viewTransitionName="top";t.finished.catch(()=>{}).then(()=>{to
 <form method="dialog"><button class="button">Keep looking</button></form>
 </div>
 </dialog>
-<script type="application/json" id="product-data">{"colors": {"black": "Caviar Black", "mint": "Muted Mint", "blue": "Pastel Blue", "cabernet": "Cabernet", "dachshund": "Dachshund", "cerise": "Cerise", "vanilla": "Vanilla Custard", "blackberry": "Blackberry Wine", "olive": "Olive", "red": "Savvy Red", "bloom": "Festival Bloom"}, "sizes": ["S", "M", "L", "XL"], "prices": [29, 27, 25], "max": 10, "endpoint": "https://script.google.com/macros/s/AKfycbzTR-Sq3g-3cYUJm4UdL8QEraN7DQ7qmATQ-IeklNwBSGxaWKsJM4owdLFWVteAcp_7JA/exec", "pixel": ""}</script>
+<script type="application/json" id="product-data">{"colors": {"black": "Caviar Black", "mint": "Muted Mint", "blue": "Pastel Blue", "cabernet": "Cabernet", "dachshund": "Dachshund", "cerise": "Cerise", "vanilla": "Vanilla Custard", "blackberry": "Blackberry Wine", "olive": "Olive", "red": "Savvy Red", "bloom": "Festival Bloom"}, "sizes": ["S", "M", "L", "XL"], "prices": [29, 27, 25], "ship": 15, "max": 10, "endpoint": "https://script.google.com/macros/s/AKfycbzTR-Sq3g-3cYUJm4UdL8QEraN7DQ7qmATQ-IeklNwBSGxaWKsJM4owdLFWVteAcp_7JA/exec", "pixel": ""}</script>
 </body>
 </html>
