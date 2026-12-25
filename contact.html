@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en" data-color="blue">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Contact | CORÈLE</title>
+<link rel="icon" href="data:,">
+<script>(d=>{const c=d.classList,use=s=>(k,v)=>{try{if(v===undefined)return window[s].getItem(k);window[s].setItem(k,v)}catch{}},
+keep=use("sessionStorage"),own=use("localStorage"),keys=["black","mint","blue"],q=keep("corele_still"),
+h=/^#color=(black|mint|blue)$/.exec(location.hash)?.[1],old=keep("corele_color");c.add("js");
+let chosen=keys.includes(old)?old:null,shown=own("corele_shown"),order=(own("corele_order")||"").split(" ");
+if(h&&document.referrer.startsWith(location.origin+"/"))keep("corele_color",chosen=h);
+if(!keys.includes(shown))own("corele_shown",shown=h||keys[Math.random()*3|0]);
+if(!keys.every(k=>order.includes(k))){order=[...keys];for(const i of [2,1]){const j=Math.random()*(i+1)|0;[order[i],order[j]]=[order[j],order[i]]}own("corele_order",order.join(" "))}
+d.dataset.color=chosen||h||shown;
+window.corele={chosen,shown,fresh:!!chosen&&chosen!==old,sort(s){for(const k of order){const x=[...s.parentNode.children].find(e=>e.querySelector(`[data-key="${k}"]`)),i=x.querySelector("input");s.before(x);if(i)i.checked=k===chosen}s.remove()}};
+if(window.WebGL2RenderingContext)c.add("live");if(q?q==="1":matchMedia("(prefers-reduced-motion: reduce)").matches)c.add("still");
+const calm=t=>{for(const x of [t.ready,t.finished,t.updateCallbackDone])x?.catch(()=>{})};
+addEventListener("unhandledrejection",e=>{if(/^Transition was (aborted|skipped)/.test(e.reason?.message))e.preventDefault()});
+addEventListener("pageswap",e=>e.viewTransition&&calm(e.viewTransition));
+addEventListener("pagereveal",e=>{const t=e.viewTransition;if(!t)return;calm(t);
+const top=/product\.html/.test(window.navigation?.activation?.from?.url||"")&&document.querySelector(`[data-card="${d.dataset.color}"] .card-top span`);
+if(top){top.style.viewTransitionName="top";t.finished.catch(()=>{}).then(()=>{top.style.viewTransitionName=""})}})})(document.documentElement)</script>
+<style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..500,100;1,9..144,300..500,100&amp;display=swap">
+<link rel="stylesheet" href="assets/styles.css?v=71b8c7cb">
+<script src="assets/app.js?v=71b8c7cb" defer></script>
+</head>
+<body class="page-contact">
+<a class="skip" href="#main">Skip to content</a>
+<div class="banner"><p>Not on sale yet. Join the early list and be the first to know.</p><noscript><p>To join the early list, email <a href="mailto:Ecommerce@corele-v.com">Ecommerce@corele-v.com</a>.</p></noscript></div>
+<header class="site-header">
+<button type="button" class="menu-button" popovertarget="menu">Menu</button>
+<a class="logo" href="index.html"><img src="https://corelev.com/wp-content/uploads/2024/04/Logo-Corele_147x57.webp" alt="CORÈLE" width="147" height="57"></a>
+<nav id="menu" popover aria-label="Menu"><ul><li><a href="index.html">Home</a></li><li><a href="collection.html">The Thermal Top</a></li><li><a href="about.html">Our Story</a></li><li><a href="size-guide.html">Size Guide</a></li><li><a href="faq.html">FAQ</a></li><li><a href="contact.html" aria-current="page">Contact</a></li></ul></nav>
+<button type="button" class="bag-button" data-join aria-haspopup="dialog">Join the list</button>
+</header>
+<main id="main" tabindex="-1">
+<div class="page-head"><h1>Contact</h1></div>
+<div class="reading">
+<section class="contact-block">
+<h2>Email us</h2>
+<p>For questions about the top or sizing, write to <a href="mailto:Ecommerce@corele-v.com">Ecommerce@corele-v.com</a>.</p>
+</section>
+<section class="contact-block">
+<h2>Our office</h2>
+<p>Corèle V. Co., Ltd. (Công ty TNHH Corèle V.)<br>
+2nd Floor, 75 Hoang Van Thu Street, Cau Kieu Ward, Ho Chi Minh City, Vietnam</p>
+</section>
+<section class="contact-block">
+<h2>Before you write</h2>
+<p>You may find your answer in the <a href="faq.html">FAQ</a> or the <a href="size-guide.html">size guide</a>.</p>
+</section>
+</div>
+</main>
+<footer class="site-footer">
+<div class="footer-brand"><a class="logo" href="index.html"><img src="https://corelev.com/wp-content/uploads/2024/04/Logo-Corele_147x57.webp" alt="CORÈLE" width="147" height="57" loading="lazy"></a><p>Warmth Without the Bulk</p><a class="mail" href="mailto:Ecommerce@corele-v.com">Ecommerce@corele-v.com</a></div>
+<nav class="footer-columns" aria-label="Footer menu"><div><h2>Shop</h2><ul><li><a href="index.html">Home</a></li><li><a href="collection.html">The Thermal Top</a></li><li><a href="about.html">Our Story</a></li></ul></div><div><h2>Help</h2><ul><li><a href="size-guide.html">Size Guide</a></li><li><a href="faq.html">FAQ</a></li><li><a href="contact.html" aria-current="page">Contact</a></li></ul></div><div><h2>Policies</h2><ul><li><a href="privacy.html">Privacy</a></li></ul></div></nav>
+<p class="wordmark" aria-hidden="true">CORÈLE</p>
+</footer>
+<dialog class="bag early" id="early" aria-label="Join the early list">
+<div class="bag-head"><p class="eyebrow">The early list</p><button type="button" class="bag-close" id="early-back" hidden>Back</button><form method="dialog"><button class="bag-close">Close</button></form></div>
+<form class="step" data-step="pick" novalidate>
+<h2 tabindex="-1">Which one would you pick?</h2>
+<fieldset class="field" aria-describedby="form-color-message"><legend>Color</legend><div class="colors-row"><label class="color-choice"><input type="radio" name="form-color" value="Caviar Black" data-key="black" autocomplete="off"><i style="background:#1c1c1e"></i><span>Caviar Black</span></label><label class="color-choice"><input type="radio" name="form-color" value="Muted Mint" data-key="mint" autocomplete="off"><i style="background:#cfe3d8"></i><span>Muted Mint</span></label><label class="color-choice"><input type="radio" name="form-color" value="Pastel Blue" data-key="blue" autocomplete="off"><i style="background:#cfdfec"></i><span>Pastel Blue</span></label><script>corele.sort(document.currentScript)</script></div><p class="size-message" id="form-color-message" role="alert"></p></fieldset>
+<fieldset class="field sizes" aria-describedby="form-size-message"><legend>Size</legend><a class="size-guide" target="_blank" rel="noopener" href="size-guide.html">Size guide</a><div class="sizes-row"><label class="size-choice"><input type="radio" name="form-size" value="S" autocomplete="off"><span>S</span></label><label class="size-choice"><input type="radio" name="form-size" value="M" autocomplete="off"><span>M</span></label><label class="size-choice"><input type="radio" name="form-size" value="L" autocomplete="off"><span>L</span></label><label class="size-choice"><input type="radio" name="form-size" value="XL" autocomplete="off"><span>XL</span></label></div><p class="size-message" id="form-size-message" role="alert"></p></fieldset>
+<button class="button">Next</button>
+</form>
+<div class="step" data-step="price" hidden>
+<h2 tabindex="-1">Would you buy it at $49?</h2>
+<button type="button" class="button ghost" data-answer="yes_49">Yes</button>
+<button type="button" class="button ghost" data-answer="not_49">No</button>
+</div>
+<div class="step" data-step="lower" hidden>
+<h2 tabindex="-1">Would a lower price change that?</h2>
+<button type="button" class="button ghost" data-answer="yes_39">Yes, at $39</button>
+<button type="button" class="button ghost" data-answer="yes_29">Yes, at $29</button>
+<button type="button" class="button ghost" data-answer="no">No, it’s not for me</button>
+</div>
+<form class="step" data-step="email" novalidate hidden>
+<h2 tabindex="-1">Where should we email you?</h2>
+<div><label for="early-email">Email</label>
+<input type="email" id="early-email" name="email" autocomplete="email" inputmode="email" maxlength="254" required aria-describedby="email-message email-note">
+<p class="size-message" id="email-message" role="alert"></p></div>
+<div class="visually-hidden" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+<p id="email-note">We will only email you about this top. It is not on sale yet, and joining is not an order. <a href="privacy.html" target="_blank" rel="noopener">Privacy</a></p>
+<button class="button">Join the early list</button>
+</form>
+<div class="step" data-step="done" hidden>
+<h2 tabindex="-1">You’re on the list.</h2>
+<p>We will email you if this top goes on sale. Nothing has been ordered or charged.</p>
+</div>
+<div class="step" data-step="bye" hidden>
+<h2 tabindex="-1">Thanks for telling us.</h2>
+<p>That is all we wanted to know. We will not email you.</p>
+</div>
+</dialog>
+<script type="application/json" id="product-data">{"colors": {"black": "Caviar Black", "mint": "Muted Mint", "blue": "Pastel Blue"}, "endpoint": "/exec", "pixel": ""}</script>
+</body>
+</html>
