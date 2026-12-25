@@ -1,0 +1,82 @@
+/* The three 3D blocks of the site (build.py). They use the site's own tokens: --wash, --ink, --display, --gutter, --head. */
+@property --d3-turn { syntax: "<angle>"; inherits: true; initial-value: 0deg; }
+.d3-picks { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin: 0; padding: 0; border: 0; }
+.d3-picks :is(label, button) { position: relative; display: flex; align-items: center; gap: .5rem; min-height: 2.75rem; cursor: pointer; border-bottom: 2px solid transparent; }
+.d3-picks input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.d3-picks i { width: 1.4rem; height: 1.4rem; border-radius: 50%; border: 1px solid rgb(35 29 25 / .3); }
+.d3-picks :is(label:has(:checked), [aria-pressed="true"]) { border-color: var(--ink); font-weight: 600; }
+.d3-picks label:has(:focus-visible) { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
+
+/* ---- 1. ring: three women around one axis, each always facing the reader ---- */
+.d3-ring { position: relative; overflow: clip; padding: var(--head) var(--gutter) 1.5rem; display: grid; gap: 1rem; transition: --wash .45s, --wash-light .45s;
+  background: linear-gradient(var(--wash-light) 0 68%, var(--wash) 68%, var(--wash-light)); }
+.d3-words { position: relative; z-index: 3; display: grid; gap: .75rem; justify-items: start; align-content: start; }
+.d3-words h1 { font-size: clamp(3.25rem, 7.4vw, 7.25rem); line-height: .94; font-weight: 320; }
+.d3-words > p { max-width: 24em; }
+.d3-stage { position: relative; height: 54svh; min-height: 22rem; margin: 0 calc(-1 * var(--gutter)); perspective: 1400px; perspective-origin: 50% 40%; touch-action: pan-y pinch-zoom; user-select: none; }
+.js .d3-stage { cursor: grab; }
+.d3-name { position: absolute; inset: 0 0 auto; margin: 0; text-align: center; white-space: nowrap; font: 300 clamp(3.4rem, 14vw, 5rem)/1 var(--display); font-variation-settings: "SOFT" 100; letter-spacing: -.035em; color: color-mix(in oklab, var(--wash) 80%, var(--ink)); }
+.d3-name span { position: absolute; inset: 0; opacity: 0; transition: opacity .5s; }
+html[data-color="black"] .d3-name [data-key="black"], html[data-color="mint"] .d3-name [data-key="mint"], html[data-color="blue"] .d3-name [data-key="blue"] { opacity: 1; }
+.d3-figures { --r: 30vw; position: absolute; left: 50%; bottom: 3.25rem; width: 0; height: calc(100% - 3.25rem - min(13vw, 4.5rem)); transform-style: preserve-3d; transform: translateZ(calc(-1 * var(--r))); transition: --d3-turn 1.1s var(--ease); }
+.d3-figures figure { position: absolute; left: 0; bottom: 0; height: 100%; transform-style: preserve-3d; transform: rotateY(calc(var(--a) + var(--d3-turn))) translateZ(var(--r)) rotateY(calc(-1 * (var(--a) + var(--d3-turn)))); }
+.d3-figures img { height: 100%; width: auto; max-width: none; transform: translateX(-50%); user-select: none; }
+.d3-figures figure::before { content: ""; position: absolute; bottom: -1.5%; left: -7rem; width: 14rem; height: 2.2rem; background: radial-gradient(closest-side, rgb(35 29 25 / .32), transparent); }
+.d3-ring .d3-picks { position: relative; z-index: 3; grid-row: 2; }
+.d3-stage { grid-row: 3; }
+.d3-go { position: relative; z-index: 3; max-width: 22rem; }
+@media (min-width: 1100px) {
+  .d3-ring { height: max(calc(100svh - 4.75rem), 40rem); grid-template-columns: minmax(0, 24rem) 1fr; grid-template-rows: auto auto 1fr; }
+  .d3-go { grid-area: 3 / 1; align-self: start; width: auto; justify-self: start; padding-inline: 2rem; }
+  .d3-words { padding-top: clamp(1rem, 5svh, 3.5rem); gap: 1.25rem; }
+  .d3-stage { grid-area: auto; position: absolute; inset: calc(var(--head) + .5rem) 0 0 34%; height: auto; margin: 0; }
+  .d3-name { font-size: min(8.4vw, 15svh); }
+  .d3-figures { --r: clamp(12rem, 23vw, 25rem); bottom: 4%; height: calc(96% - min(6.2vw, 11svh)); }
+  .d3-ring .d3-picks { grid-area: 2 / 1; align-self: start; flex-direction: column; gap: 0; align-items: flex-start; }
+}
+.still .d3-figures, .still .d3-name span { transition: none; }
+html:not(.js) .d3-figures { position: static; width: auto; height: 100%; display: flex; justify-content: center; transform: none; }
+html:not(.js) .d3-figures figure { position: static; transform: none; }
+html:not(.js) .d3-figures img { transform: none; }
+
+/* ---- 2. intro of the home page: a camera flies between the pictures, then the first screen opens. Not there without scripts or with reduced motion ---- */
+.d3-intro { display: none; position: fixed; inset: 0; z-index: 60; overflow: clip; perspective: 1200px; cursor: pointer;
+  background: radial-gradient(120% 90% at 50% 45%, var(--wash-light), var(--wash)); transition: --wash .7s, --wash-light .7s, opacity .8s; }
+.d3-playing .d3-intro, .d3-intro.leaving { display: block; }
+.d3-intro.leaving { opacity: 0; pointer-events: none; }
+.d3-space { position: absolute; left: 50%; top: 50%; transform-style: preserve-3d; will-change: transform; }
+.d3-shot, .d3-word { position: absolute; margin: 0; transform: translate(-50%, -50%) translate3d(calc(var(--x, 0vw) * var(--spread, 1)), var(--y, 0vh), var(--z, 0px)) rotateY(calc(var(--ry, 0deg) * var(--spread, 1))); }
+.d3-word { font: 340 clamp(3.25rem, 10vw, 9.5rem)/1.05 var(--display); font-variation-settings: "SOFT" 100; letter-spacing: -.02em; white-space: nowrap; }
+.d3-word[data-start] { --y: -37vh; font-size: clamp(3rem, 8.4vw, 8rem); } /* above the pictures, never across a face */
+.d3-shot { width: clamp(13rem, var(--w), 72svh); }
+.d3-shot img { width: 100%; box-shadow: 0 2rem 4rem rgb(35 29 25 / .2); }
+.d3-skip { position: absolute; right: var(--gutter); bottom: 1.25rem; min-height: 2.75rem; padding: 0 1.25rem; border: 1px solid rgb(35 29 25 / .4); border-radius: 99px; background: rgb(250 246 238 / .7); font-weight: 550; }
+
+/* ---- 3. five views: the band has the grey of the photos, so they have no edge ---- */
+.d3-turn { background: #e0e0e0; margin-top: clamp(3rem, 6vw, 5rem); padding: 0 var(--gutter); display: grid; }
+.d3-turn-stage { position: relative; height: min(74svh, 44rem); touch-action: pan-y pinch-zoom; user-select: none; }
+.js .d3-turn-stage { cursor: ew-resize; }
+.d3-turn-stage img { position: absolute; left: 50%; bottom: 0; height: 96%; width: auto; max-width: none; transform: translateX(-50%); opacity: 0; user-select: none; }
+.d3-turn-stage img.on, html:not(.js) .d3-turn-stage [data-tone="blue"][data-view="2"] { opacity: 1; }
+.d3-turn-side { display: grid; gap: 1rem; align-content: center; padding: 1rem 0 3rem; }
+.d3-turn h2 { font-size: clamp(2.25rem, 4.4vw, 4rem); }
+.d3-turn-side p { max-width: 26em; }
+.d3-angle { display: grid; grid-template-columns: 2.75rem 1fr 2.75rem; gap: 0 .75rem; align-items: center; max-width: 24rem; margin: 0 auto; padding: .75rem 0 1rem; }
+.d3-angle input { width: 100%; min-height: 2.75rem; accent-color: var(--ink); }
+.d3-angle button { width: 2.75rem; height: 2.75rem; border: 1px solid var(--ink); border-radius: 50%; font-size: 1.35rem; line-height: 1; }
+.d3-now { grid-column: 1 / -1; text-align: center; font-weight: 600; }
+.d3-angle [aria-disabled="true"] { opacity: .35; }
+html:not(.js) :is(.d3-angle, .d3-now, .d3-turn .d3-picks) { display: none; }
+@media (min-width: 800px) {
+  .d3-turn { grid-template-columns: 7fr 5fr; gap: clamp(2rem, 5vw, 5rem); }
+}
+@media (max-width: 799px) {
+  .d3-intro { --spread: .12; perspective: 800px; }
+  .d3-picks { gap: 0 .75rem; font-size: .875rem; }
+  .d3-picks :is(label, button) { gap: .35rem; }
+  .d3-picks i { width: 1.1rem; height: 1.1rem; }
+  .d3-shot { width: min(68vw, 42svh); }
+  .d3-shot.wide { width: 84vw; }
+  .d3-word[data-start] { --y: -33vh; font-size: 13vw; }
+  .d3-turn-stage { height: 48svh; }
+}
