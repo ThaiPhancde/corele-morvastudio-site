@@ -7,27 +7,27 @@
 <title>Privacy | CORÈLE</title>
 <link rel="icon" href="data:,">
 <script>(d=>{const c=d.classList,use=s=>(k,v)=>{try{if(v===undefined)return window[s].getItem(k);window[s].setItem(k,v)}catch{}},
-keep=use("sessionStorage"),local=use("localStorage"),own=(local("corele_ok",1),local("corele_ok")?local:keep),keys=["black","mint","blue"],q=keep("corele_still"),
-h=/^#color=(black|mint|blue)$/.exec(location.hash)?.[1],old=keep("corele_color");c.add("js");
-let chosen=keys.includes(old)?old:null,shown=own("corele_shown"),order=(own("corele_order")||"").split(" ");
+keep=use("sessionStorage"),local=use("localStorage"),own=(local("corele_ok",1),local("corele_ok")?local:keep),keys=["black", "mint", "blue", "cabernet", "dachshund", "cerise", "vanilla", "blackberry", "olive", "red", "bloom"],real=["black", "mint", "blue"],q=keep("corele_still"),
+h=keys.find(k=>location.hash==="#color="+k),see=k=>real.includes(k)||"all" in d.dataset?k:order.find(x=>real.includes(x)),old=keep("corele_color");c.add("js");
+let chosen=keys.includes(old)&&(!h||h===old)?old:null,shown=own("corele_shown"),order=(own("corele_order")||"").split(" ");
 if(h&&document.referrer.startsWith(location.origin+"/"))keep("corele_color",chosen=h);
-if(!keys.includes(shown))own("corele_shown",shown=h||keys[Math.random()*3|0]);
-if(!keys.every(k=>order.includes(k))){order=[...keys];for(const i of [2,1]){const j=Math.random()*(i+1)|0;[order[i],order[j]]=[order[j],order[i]]}own("corele_order",order.join(" "))}
-d.dataset.color=chosen||h||shown;
-window.corele={tab:keep,visitor:own,chosen,shown,fresh:!!chosen&&chosen!==old,sort(s){for(const k of order){const x=[...s.parentNode.children].find(e=>e.querySelector(`[data-key="${k}"]`)),i=x.querySelector("input");s.before(x);if(i)i.checked=k===chosen}s.remove()}};
+if(!keys.includes(shown))own("corele_shown",shown=h||real[Math.random()*real.length|0]);
+if(order.length!==keys.length||!keys.every(k=>order.includes(k))){order=[...keys];for(let i=keys.length;--i;){const j=Math.random()*(i+1)|0;[order[i],order[j]]=[order[j],order[i]]}own("corele_order",order.join(" "))}
+d.dataset.color=see(chosen||h||shown);
+window.corele={tab:keep,visitor:own,see,chosen,shown,fresh:!!chosen&&chosen!==old,sort(s){for(const k of order){const x=[...s.parentNode.children].find(e=>e.dataset.pick===k||e.querySelector(`[data-key="${k}"]`));if(!x)continue;const i=x.querySelector("input");s.before(x);if(i)i.checked=k===chosen}s.remove()}};
 if(window.WebGL2RenderingContext)c.add("live");if(q?q==="1":matchMedia("(prefers-reduced-motion: reduce)").matches)c.add("still");
 const calm=t=>{for(const x of [t.ready,t.finished,t.updateCallbackDone])x?.catch(()=>{})};
 addEventListener("unhandledrejection",e=>{if(/^Transition was (aborted|skipped)/.test(e.reason?.message))e.preventDefault()});
 addEventListener("pageswap",e=>e.viewTransition&&calm(e.viewTransition));
 addEventListener("pagereveal",e=>{const t=e.viewTransition;if(!t)return;calm(t);
-const top=/product\.html/.test(window.navigation?.activation?.from?.url||"")&&document.querySelector(`[data-card="${d.dataset.color}"] .card-top > span`);
+const top=/product\.html/.test(window.navigation?.activation?.from?.url||"")&&document.querySelector(`[data-card="${keep("corele_color")||d.dataset.color}"] .card-top > span`);
 if(top){top.style.viewTransitionName="top";t.finished.catch(()=>{}).then(()=>{top.style.viewTransitionName=""})}})})(document.documentElement)</script>
 <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..500,100;1,9..144,300..500,100&amp;display=swap">
-<link rel="stylesheet" href="assets/styles.css?v=8d93848a">
-<script src="assets/app.js?v=8d93848a" defer></script>
+<link rel="stylesheet" href="assets/styles.css?v=6863b1de">
+<script src="assets/app.js?v=6863b1de" defer></script>
 </head>
 <body class="page-privacy">
 <a class="skip" href="#main">Skip to content</a>
@@ -36,7 +36,7 @@ if(top){top.style.viewTransitionName="top";t.finished.catch(()=>{}).then(()=>{to
 <button type="button" class="menu-button" popovertarget="menu">Menu</button>
 <a class="logo" href="index.html"><img src="https://corelev.com/wp-content/uploads/2024/04/Logo-Corele_147x57.webp" alt="CORÈLE" width="147" height="57"></a>
 <nav id="menu" popover aria-label="Menu"><button type="button" class="menu-close" popovertarget="menu" popovertargetaction="hide">Close</button><ul><li><a href="index.html">Home</a></li><li><a href="collection.html">The Thermal Top</a></li><li><a href="about.html">Our Story</a></li><li><a href="size-guide.html">Size Guide</a></li><li><a href="faq.html">FAQ</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
-<button type="button" class="bag-button" data-join aria-haspopup="dialog">Reserve</button>
+<button type="button" class="bag-button" data-join aria-haspopup="dialog"><span>Reserve</span><span class="count" hidden></span></button>
 </header>
 <main id="main" tabindex="-1">
 <div class="page-head"><h1>Privacy</h1></div>
@@ -49,9 +49,9 @@ if(top){top.style.viewTransitionName="top";t.finished.catch(()=>{}).then(()=>{to
 <section class="policy">
 <h2>What we collect</h2>
 <ul>
-<li>If you reserve: your name, phone number, email address and delivery address, the color, size and quantity you pick, and the note you leave.</li>
-<li>Which steps you take on this website: your first visit, picking a color, opening the form, and reserving, each with the page, the time, and the color you were shown first.</li>
-<li>A random code that stands for your browser, so that we count you once.</li>
+<li>If you reserve: your name, phone number, email address and delivery address with its country, the tops in your order (an order can hold several) with the color, size and quantity of each, and the note you leave.</li>
+<li>Which steps you take on this website: your first visit, picking a color, adding a top to your order, opening the form, and reserving, each with the page, the time, the color and size you picked, and the color you were shown first.</li>
+<li>A random code that stands for your browser, so that we count you once. When you reserve, this code is kept with your reservation.</li>
 <li>The ad or link that brought you here.</li>
 </ul>
 <p>There is no payment on this website, and we do not ask for card details.</p>
@@ -67,7 +67,7 @@ if(top){top.style.viewTransitionName="top";t.finished.catch(()=>{}).then(()=>{to
 </section>
 <section class="policy">
 <h2>What stays in your browser</h2>
-<p>This website itself does not set cookies. It uses your browser’s storage to remember your random code, the ad or link that brought you here, the color you were shown first and the order of the colors, the color and size you picked, which steps you have taken, what you reserved, and your motion setting. Your name, phone number and addresses are not kept in your browser. You can clear the storage in your browser’s settings.</p>
+<p>This website itself does not set cookies. It uses your browser’s storage to remember your random code, the ad or link that brought you here, the color you were shown first and the order of the colors, the color and size you picked, the tops in your order, which steps you have taken, what you reserved, and your motion setting. Your name, phone number and addresses are not kept in your browser. You can clear the storage in your browser’s settings.</p>
 <p>The heading font loads from Google Fonts and the logo loads from corelev.com, so those servers receive your IP address.</p>
 </section>
 <section class="policy">
@@ -85,15 +85,18 @@ if(top){top.style.viewTransitionName="top";t.finished.catch(()=>{}).then(()=>{to
 <nav class="footer-columns" aria-label="Footer menu"><div><h2>Shop</h2><ul><li><a href="index.html">Home</a></li><li><a href="collection.html">The Thermal Top</a></li><li><a href="about.html">Our Story</a></li></ul></div><div><h2>Help</h2><ul><li><a href="size-guide.html">Size Guide</a></li><li><a href="faq.html">FAQ</a></li><li><a href="contact.html">Contact</a></li></ul></div><div><h2>Policies</h2><ul><li><a href="privacy.html" aria-current="page">Privacy</a></li></ul></div></nav>
 <p class="wordmark" aria-hidden="true">CORÈLE</p>
 </footer>
-<dialog class="bag early" id="early" aria-label="Reserve yours">
+<dialog class="bag early" id="early" aria-label="Your order">
 <div class="bag-head"><button type="button" class="bag-close" id="early-back" hidden>Back</button><p id="early-step">Step 1 of 2</p><form method="dialog"><button class="bag-close">Close</button></form></div>
-<form class="step" data-step="pick" novalidate>
-<h2 tabindex="-1">Which one is yours?</h2>
-<fieldset class="field" aria-describedby="form-color-message"><legend>Color</legend><div class="colors-row"><label class="color-choice"><input type="radio" name="form-color" value="Caviar Black" data-key="black" autocomplete="off"><i style="background:#1c1c1e"></i><span>Caviar Black</span></label><label class="color-choice"><input type="radio" name="form-color" value="Muted Mint" data-key="mint" autocomplete="off"><i style="background:#cfe3d8"></i><span>Muted Mint</span></label><label class="color-choice"><input type="radio" name="form-color" value="Pastel Blue" data-key="blue" autocomplete="off"><i style="background:#cfdfec"></i><span>Pastel Blue</span></label><script>corele.sort(document.currentScript)</script></div><p class="size-message" id="form-color-message" role="alert"></p></fieldset>
-<fieldset class="field sizes" aria-describedby="form-size-message"><legend>Size</legend><a class="size-guide" target="_blank" rel="noopener" href="size-guide.html">Size guide</a><div class="sizes-row"><label class="size-choice"><input type="radio" name="form-size" value="S" autocomplete="off"><span>S</span></label><label class="size-choice"><input type="radio" name="form-size" value="M" autocomplete="off"><span>M</span></label><label class="size-choice"><input type="radio" name="form-size" value="L" autocomplete="off"><span>L</span></label><label class="size-choice"><input type="radio" name="form-size" value="XL" autocomplete="off"><span>XL</span></label></div><p class="size-message" id="form-size-message" role="alert"></p></fieldset>
-<div class="amount"><label for="r-qty">Quantity</label><select id="r-qty" name="qty" autocomplete="off"><option>1</option><option>2</option><option>3</option></select><p>$49 each. Nothing to pay today.</p></div>
-<button class="button">Next</button>
-</form>
+<div class="step" data-step="pick">
+<h2 tabindex="-1">Your order</h2>
+<ul class="order-lines" id="order-lines"></ul>
+<p id="order-again" hidden>Sent with the same email or phone, this order replaces your earlier reservation.</p>
+<p id="order-empty">Your order is empty.</p>
+<div class="order-sum" id="order-sum" hidden><p id="order-total" aria-live="polite"></p><p>2 tops: $27 each. 3 or more: $25 each.</p><p>Nothing to pay today.</p></div>
+<p class="size-message" id="order-message" role="alert"></p>
+<a class="button ghost" id="order-more" href="product.html">Choose a color</a>
+<button type="button" class="button" id="order-next" hidden>Continue</button>
+</div>
 <form class="step" data-step="details" novalidate hidden>
 <h2 tabindex="-1">Where should we send it?</h2>
 <div class="fields">
@@ -102,8 +105,9 @@ if(top){top.style.viewTransitionName="top";t.finished.catch(()=>{}).then(()=>{to
 <div><label for="r-email">Email</label><input id="r-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required aria-describedby="details-message"></div>
 <div class="wide"><label for="r-address">Street address, apt</label><input id="r-address" name="address" type="text" autocomplete="address-line1" maxlength="120" required aria-describedby="details-message"></div>
 <div class="wide"><label for="r-city">City</label><input id="r-city" name="city" type="text" autocomplete="address-level2" maxlength="60" required aria-describedby="details-message"></div>
-<div><label for="r-state">State</label><input id="r-state" name="state" type="text" autocomplete="address-level1" maxlength="30" required aria-describedby="details-message"></div>
-<div><label for="r-zip">ZIP code</label><input id="r-zip" name="zip" type="text" autocomplete="postal-code" inputmode="numeric" maxlength="10" required aria-describedby="details-message"></div>
+<div><label for="r-state">State / region</label><input id="r-state" name="state" type="text" autocomplete="address-level1" maxlength="30" required aria-describedby="details-message"></div>
+<div><label for="r-zip">ZIP / postal code</label><input id="r-zip" name="zip" type="text" autocomplete="postal-code" maxlength="12" required aria-describedby="details-message"></div>
+<div class="wide"><label for="r-country">Country</label><input id="r-country" name="country" type="text" autocomplete="country-name" maxlength="60" value="United States" required aria-describedby="details-message"></div>
 <div class="wide"><label for="r-note">Note (optional)</label><input id="r-note" name="note" type="text" autocomplete="off" maxlength="300" enterkeyhint="send" aria-describedby="details-message"></div>
 </div>
 <p class="size-message" id="details-message" role="alert"></p>
@@ -112,12 +116,13 @@ if(top){top.style.viewTransitionName="top";t.finished.catch(()=>{}).then(()=>{to
 <div class="visually-hidden" aria-hidden="true"><label>Leave this empty <input type="text" name="hp_x" tabindex="-1" autocomplete="off"></label></div>
 </form>
 <div class="step" data-step="done" hidden>
-<h2 tabindex="-1">Your top is reserved.</h2>
-<p id="early-pick"></p>
+<h2 tabindex="-1" id="done-title">Your tops are reserved.</h2>
+<ul class="done-lines" id="done-lines"></ul>
+<p id="done-total"></p>
 <p>We will contact you by email or phone to confirm before anything is sent. Nothing has been charged.</p>
 <form method="dialog"><button class="button">Keep looking</button></form>
 </div>
 </dialog>
-<script type="application/json" id="product-data">{"colors": {"black": "Caviar Black", "mint": "Muted Mint", "blue": "Pastel Blue"}, "endpoint": "https://script.google.com/macros/s/AKfycbzTR-Sq3g-3cYUJm4UdL8QEraN7DQ7qmATQ-IeklNwBSGxaWKsJM4owdLFWVteAcp_7JA/exec", "pixel": ""}</script>
+<script type="application/json" id="product-data">{"colors": {"black": "Caviar Black", "mint": "Muted Mint", "blue": "Pastel Blue", "cabernet": "Cabernet", "dachshund": "Dachshund", "cerise": "Cerise", "vanilla": "Vanilla Custard", "blackberry": "Blackberry Wine", "olive": "Olive", "red": "Savvy Red", "bloom": "Festival Bloom"}, "sizes": ["S", "M", "L", "XL"], "prices": [29, 27, 25], "max": 10, "endpoint": "https://script.google.com/macros/s/AKfycbzTR-Sq3g-3cYUJm4UdL8QEraN7DQ7qmATQ-IeklNwBSGxaWKsJM4owdLFWVteAcp_7JA/exec", "pixel": ""}</script>
 </body>
 </html>

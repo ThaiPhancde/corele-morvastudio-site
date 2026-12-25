@@ -700,9 +700,9 @@ html:not(.js) :is(.add, .buy-bar) { display: none; }
   .joined .bag-button { max-width: 5.25rem; white-space: normal; line-height: 1.2; text-align: right; }
   /* the top, its name, its price and the way to join on the first screen */
   .page-product .crumbs { display: none; }
-  .slide { height: min(84vw, 36svh); }
-  .slide.cut .stack { width: min(56vw, 27svh); }
-  .product-top .buy { padding-top: .875rem; }
+  .slide { height: min(70vw, 28svh); }
+  .slide.cut .stack { width: min(46vw, 21svh); }
+  .product-top .buy { padding-top: .75rem; gap: .375rem; }
   .step h2 { font-size: 1.625rem; }
   .fields > :has(#r-phone, #r-email) { grid-column: 1 / -1; } /* an email address needs the whole row */
 }
@@ -725,15 +725,181 @@ html:not(.js) :is(.add, .buy-bar) { display: none; }
 .step h2 { font-size: 2rem; margin-bottom: .5rem; }
 .step h2:focus { outline: none; } /* it takes focus to be read out, not to be used */
 .step label[for] { display: block; color: var(--ink-soft); line-height: 2.75rem; }
-.step :is(.fields input, select) { display: block; width: 100%; min-height: 3rem; padding: .5rem 1rem; border: 1px solid rgb(35 29 25 / .35); border-radius: .75rem; background: #fff; font: inherit; color: var(--ink); }
-.step :is(.fields input, select):focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; border-color: transparent; }
+.step .fields input { display: block; width: 100%; min-height: 3rem; padding: .5rem 1rem; border: 1px solid rgb(35 29 25 / .35); border-radius: .75rem; background: #fff; font: inherit; color: var(--ink); }
+.step .fields input:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; border-color: transparent; }
 .fields { display: grid; grid-template-columns: 1fr 1fr; gap: .25rem .75rem; }
 .fields .wide, .fields .size-message { grid-column: 1 / -1; }
-.amount { display: grid; grid-template-columns: 6rem 1fr; align-items: center; gap: 0 1rem; }
-.amount label { grid-column: 1 / -1; }
-.amount p { font-size: .9375rem; color: var(--ink-soft); }
 .step input[aria-invalid="true"] { border-color: #96260f; }
 .step .fields input[aria-invalid="true"]:focus-visible { outline-color: #96260f; } /* focus must not turn the error black */
 .fields label[for] { line-height: 2.25rem; }
 #email-note { font-size: .9375rem; margin-top: .5rem; }
 #email-note a { display: block; width: fit-content; line-height: 2.75rem; }
+/* ---- the order: one row for each color and size ---- */
+.tiers, .order-sum { font-size: .9375rem; color: var(--ink-soft); }
+.order-lines li { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr) auto; align-items: center; gap: .25rem .75rem; padding: .875rem 0 .375rem; border-bottom: 1px solid var(--line); }
+.order-lines img { width: 2.5rem; height: 2.75rem; padding: .1875rem; object-fit: contain; border-radius: .5rem; background: var(--wash); } /* no taller than the steps beside it */
+.order-lines p { font-weight: 600; line-height: 1.3; }
+.order-lines p span { display: block; font-weight: 400; font-size: .9375rem; color: var(--ink-soft); }
+.order-lines .steps { font-variant-numeric: tabular-nums; }
+.order-lines .remove { grid-column: 3; justify-self: end; font-size: .9375rem; }
+#order-total { font-size: 1.1875rem; font-weight: 650; color: var(--ink); font-variant-numeric: tabular-nums; }
+#order-more::after { display: none; } /* on the product page it leads back to the choices, not to another page */
+.done-lines { border-block: 1px solid var(--line); padding-block: .75rem; line-height: 1.9; }
+.bag-button .count { min-width: 1.375rem; height: 1.375rem; padding: 0 .3rem; background: #fff; color: var(--ink); }
+.buy .field input { scroll-margin-top: 10rem; } /* the script sends the focus here: not under the header that stays */
+/* more than four colors: round swatches, the chosen one named in the legend */
+.colors-row.swatches { display: flex; flex-wrap: wrap; gap: .25rem; max-width: calc(var(--row) * 3rem); } /* two even rows, never one swatch left over */
+@media (max-width: 374px) { .colors-row.swatches { max-width: calc(var(--half) * 3rem); gap: .1875rem; } }
+.swatches .color-choice { width: 2.75rem; min-height: 2.75rem; padding: 0; justify-content: center; border: 0; border-radius: 50%; background: none; box-shadow: none; }
+.swatches .color-choice i { width: 2rem; height: 2rem; }
+.swatches .color-choice span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.swatches .color-choice:has(:checked) i { box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--ink); }
+.swatches .color-choice:has(:focus-visible) { border-radius: 50%; }
+#color-name { color: var(--ink); font-weight: 600; }
+/* ---- the color cards, any number of them, all alike: two in a row on a phone, four on a wide screen, a short last row in the middle ---- */
+.cards { display: flex; flex-wrap: wrap; justify-content: center; --gap: .75rem; gap: var(--gap); }
+.cards li { width: calc((100% - var(--gap)) / 2); }
+.card-top, .cards li:first-child .card-top, .page-collection .card-top { padding: 14% 14% 10%; }
+@media (max-width: 799px) {
+  .card-text, .cards li:not(:first-child) .card-text { grid-template-columns: 1fr; padding: 0 .75rem .75rem; }
+  .card-text strong { font-size: 1.125rem; }
+  .card .round, .cards li:not(:first-child) .round { justify-self: start; }
+}
+@media (min-width: 800px) {
+  .cards { --gap: clamp(.75rem, 1.6vw, 1.5rem); }
+  .cards li { width: calc((100% - 3 * var(--gap)) / 4); }
+  .page-index .cards li:nth-child(2) { margin-block: 0; }
+  .page-index .cards-band { padding-bottom: clamp(4.5rem, 9vw, 8rem); }
+  .card-text { grid-template-columns: 1fr; padding: 0 1.25rem 1.25rem; }
+  .card-text strong { font-size: clamp(1.25rem, 1.8vw, 1.625rem); }
+  .card .round { justify-self: start; }
+}
+/* the three close views of the fabric were taken of the blue one: in the gallery only blue shows them */
+html:is(.js:not([data-color="blue"]), :not(.js):has([name="color"]:checked):not(:has([data-key="blue"]:checked))) :is(.slide, .thumbs li).fabric { display: none; }
+/* ---- collection: the same cards, each with the brand's studio picture of its color instead of the cut-out ---- */
+.page-collection .card-top, .page-collection .cards li:first-child .card-top { padding: 0; aspect-ratio: 4 / 5; }
+.page-collection .card-top > span:first-child { display: none; }
+.page-collection .card-worn { opacity: 1; }
+.page-collection .cards li .card-text { padding-top: .875rem; }
+/* the row must not grow with the pictures, or their focus is lost and only the top of each one shows */
+.slide.worn .stack { grid-template-rows: 100%; }
+
+/* ================= depth: only transforms move, and nothing moves for those who asked for stillness ================= */
+/* ---- home: the drum of every color worn. --r: the radius at which its sides stand a little apart. A phone sees the drum from outside
+   (--side 1); a wide screen stands in it (--side -1) and has it all around. --push brings the side in front to the screen ---- */
+.wheel { --w: clamp(9.5rem, 44vw, 17rem); --r: calc(var(--w) * 1.86); --side: 1; --push: calc(-1 * var(--r)); position: relative; margin: 0 calc(-1 * var(--gutter)) clamp(2rem, 5vw, 4rem); overflow: clip; }
+.wheel-stage { height: calc(var(--w) * 1.25 + 4.5rem); display: grid; justify-items: center; align-items: start; padding-top: 1rem; }
+.wheel-drum { list-style: none; margin: 0; padding: 0; }
+.wheel-drum a { display: block; text-decoration: none; -webkit-user-drag: none; user-select: none; }
+.wheel-drum img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 1.25rem; }
+.wheel-drum span { display: block; padding-top: .625rem; text-align: center; font: 340 1.1875rem/1.2 var(--serif); white-space: nowrap; }
+.wheel-steps { display: flex; justify-content: center; gap: .75rem; }
+.wheel-steps button { width: 2.75rem; height: 2.75rem; border: 1px solid var(--ink); border-radius: 50%; font-size: 1.35rem; line-height: 1; }
+.js .wheel-stage { perspective: 1100px; perspective-origin: 50% 42%; cursor: grab; touch-action: pan-y pinch-zoom; }
+.js .wheel-stage.held { cursor: grabbing; }
+.js .wheel-spin { transform-style: preserve-3d; width: var(--w); height: calc(var(--w) * 1.25 + 2.5rem); transform: translateZ(var(--push)); }
+.js .wheel-drum { transform-style: preserve-3d; height: 100%; transform: rotateY(calc(var(--side) * var(--turn, 0deg))); position: relative; transition: transform .9s var(--ease); }
+.js .held .wheel-drum { transition: none; }
+.js .wheel-drum li { position: absolute; inset: 0; backface-visibility: hidden; transform: rotateY(calc(var(--side) * var(--i, 0) * 360deg / var(--n))) translateZ(calc(var(--side) * var(--r))); }
+html:not(.js) .wheel-stage { overflow-x: auto; }
+html:not(.js) .wheel-drum { display: flex; gap: .75rem; padding: 0 var(--gutter); }
+html:not(.js) .wheel-drum li { flex: 0 0 var(--w); }
+html:not(.js) .wheel-steps { display: none; }
+@media (max-width: 799px) { .js .wheel-stage { perspective: 800px; } }
+@media (min-width: 800px) {
+  .js .wheel { --w: clamp(12rem, 17vw, 18rem); --side: -1; --push: calc(var(--r) * .96); }
+  .js .wheel-stage { height: calc(var(--w) * 2.15); perspective: calc(var(--w) * 4); align-items: center; padding-top: 0; }
+}
+/* ---- cards lean to the pointer; app.js writes the two angles ---- */
+.card { transform: perspective(60rem) rotateX(var(--lean-x, 0deg)) rotateY(var(--lean-y, 0deg)); }
+@media (prefers-reduced-motion: no-preference) {
+  .card.leaning { transition: box-shadow .3s, transform .12s linear; }
+  .slide.cut .stack { transform: perspective(70rem) rotateX(var(--lean-x, 0deg)) rotateY(var(--lean-y, 0deg)); transition: transform .25s ease-out; }
+  @supports (animation-timeline: view()) {
+    .js:not(.still) .wheel-spin { animation: wheel-by-scroll linear both; animation-timeline: view(); }
+    @keyframes wheel-by-scroll { from { transform: translateZ(var(--push)) rotateY(calc(var(--side) * 55deg)); } to { transform: translateZ(var(--push)) rotateY(calc(var(--side) * -55deg)); } }
+    /* takes the place of the plain rise in styles.css: the cards swing up from lying down */
+    @keyframes rise { from { transform: perspective(50rem) translateY(3rem) rotateX(-32deg); } } /* no fading: the color shown is the product's own from the first moment */
+    .cards li { transform-origin: 50% 100%; }
+  }
+}
+.cards-band { overflow-x: clip; } /* a card swinging up is wider than its place */
+/* ---- five views: every color to pick, as the round swatches of the buy box ---- */
+.d3-turn .d3-picks { gap: .25rem; max-width: 18rem; }
+.d3-turn .d3-picks button { width: 2.75rem; padding: 0; justify-content: center; border: 0; }
+.d3-turn .d3-picks i { width: 2rem; height: 2rem; }
+.d3-turn .d3-picks span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.d3-turn .d3-picks [aria-pressed="true"] i { box-shadow: 0 0 0 2px #dfdfdf, 0 0 0 4px var(--ink); }
+.d3-turn-stage { margin-top: 1rem; }
+#d3-turn { scroll-margin-top: 4.5rem; background: #dfdfdf; } /* what the pictures' ground is once webp has rounded it */
+/* ---- the magnifier over the fabric photos (app.js): under a mouse by itself, elsewhere by its button ---- */
+.frame:has(.look) { position: relative; }
+.look { position: absolute; left: .875rem; bottom: .875rem; z-index: 2; min-height: 2.75rem; padding: 0 1.125rem; border-radius: 99px; background: rgb(250 246 238 / .9); color: var(--ink); font-size: .9375rem; font-weight: 550; }
+.look[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.frame.looking { touch-action: none; }
+.loupe { position: fixed; left: 0; top: 0; z-index: 30; width: 13rem; height: 13rem; border-radius: 50%; background: #dfe8f0 no-repeat; box-shadow: 0 0 0 2px #fff, 0 0 0 3px rgb(35 29 25 / .35), 0 1.25rem 3rem rgb(35 29 25 / .35); pointer-events: none; opacity: 0; transition: opacity .2s; }
+.loupe.on { opacity: 1; }
+.look { border: 1px solid rgb(35 29 25 / .22); box-shadow: 0 .25rem .75rem rgb(35 29 25 / .12); }
+@media (max-width: 799px) { .loupe { width: 11rem; height: 11rem; } }
+@media (hover: hover) and (pointer: fine) {
+  .frame:has(.look) { cursor: zoom-in; }
+  .look:not(:focus-visible, [aria-pressed="true"]) { clip-path: inset(50%); } /* the mouse needs no button; the keyboard still finds it */
+}
+.js .d3-turn-stage img[loading="lazy"]:not(.on) { display: none; } /* a lazy picture without a box is not fetched: khoi.js asks for the five of the chosen color */
+@media (max-width: 799px) { /* title, figure, slider, colors: one screen, so that the change of color is seen */
+  #d3-turn { row-gap: .25rem; padding-top: 1.5rem; padding-bottom: 1.5rem; }
+  #d3-turn .d3-turn-side { display: contents; }
+  #d3-turn .d3-turn-side h2 { order: -1; margin: 0; }
+  #d3-turn .d3-turn-stage { margin-top: 0; height: min(44svh, 100svh - 24.5rem); }
+  #d3-turn .d3-picks { order: 1; justify-self: center; justify-content: center; margin-top: .5rem; }
+  #d3-turn .d3-turn-side p { order: 2; margin-top: .75rem; }
+}
+@media (max-width: 799px) { /* collection: the button to the top within the first screen */
+  .page-collection .d3-ring { gap: .5rem; }
+  .page-collection .d3-ring .d3-stage { height: 38svh; min-height: 15rem; }
+}
+/* collection: which of the three the ring is showing now; showing is not choosing, so the radios stay free */
+:is(html[data-color="black"] [data-key="black"], html[data-color="mint"] [data-key="mint"], html[data-color="blue"] [data-key="blue"]):is(.d3-ring input) ~ span { font-weight: 650; text-decoration: underline; text-underline-offset: .3em; }
+.wash-cabernet, :is(html.js[data-color="cabernet"], html:not(.js):has([data-key="cabernet"]:checked)) { --wash: #d8cbc7; --wash-light: #e9e1da; }
+:is(html.js[data-color="cabernet"], html:not(.js):has([data-key="cabernet"]:checked)) .stack [data-key="cabernet"] { opacity: 1; visibility: visible; }
+:is(html.js[data-color="cabernet"], html:not(.js):has([data-key="cabernet"]:checked)) :is(.slide, .thumbs li):not(.cut, :nth-child(3)) { display: none; }
+:is(html.js[data-color="cabernet"], html:not(.js):has([data-key="cabernet"]:checked)) .story-block { height: 0; padding: 0; overflow: clip; visibility: hidden; }
+.wash-dachshund, :is(html.js[data-color="dachshund"], html:not(.js):has([data-key="dachshund"]:checked)) { --wash: #dcd4ca; --wash-light: #ebe5dc; }
+:is(html.js[data-color="dachshund"], html:not(.js):has([data-key="dachshund"]:checked)) .stack [data-key="dachshund"] { opacity: 1; visibility: visible; }
+:is(html.js[data-color="dachshund"], html:not(.js):has([data-key="dachshund"]:checked)) :is(.slide, .thumbs li):not(.cut, :nth-child(3)) { display: none; }
+:is(html.js[data-color="dachshund"], html:not(.js):has([data-key="dachshund"]:checked)) .story-block { height: 0; padding: 0; overflow: clip; visibility: hidden; }
+.wash-cerise, :is(html.js[data-color="cerise"], html:not(.js):has([data-key="cerise"]:checked)) { --wash: #e3c9cc; --wash-light: #eedfdd; }
+:is(html.js[data-color="cerise"], html:not(.js):has([data-key="cerise"]:checked)) .stack [data-key="cerise"] { opacity: 1; visibility: visible; }
+:is(html.js[data-color="cerise"], html:not(.js):has([data-key="cerise"]:checked)) :is(.slide, .thumbs li):not(.cut, :nth-child(3), :nth-child(4), :nth-child(5)) { display: none; }
+:is(html.js[data-color="cerise"], html:not(.js):has([data-key="cerise"]:checked)) .story-block { height: 0; padding: 0; overflow: clip; visibility: hidden; }
+.wash-vanilla, :is(html.js[data-color="vanilla"], html:not(.js):has([data-key="vanilla"]:checked)) { --wash: #e5dcbd; --wash-light: #eee4c4; }
+:is(html.js[data-color="vanilla"], html:not(.js):has([data-key="vanilla"]:checked)) .stack [data-key="vanilla"] { opacity: 1; visibility: visible; }
+:is(html.js[data-color="vanilla"], html:not(.js):has([data-key="vanilla"]:checked)) :is(.slide, .thumbs li):not(.cut, :nth-child(3), :nth-child(4), :nth-child(5)) { display: none; }
+:is(html.js[data-color="vanilla"], html:not(.js):has([data-key="vanilla"]:checked)) .story-block { height: 0; padding: 0; overflow: clip; visibility: hidden; }
+.wash-blackberry, :is(html.js[data-color="blackberry"], html:not(.js):has([data-key="blackberry"]:checked)) { --wash: #d4cdcb; --wash-light: #e7e1dc; }
+:is(html.js[data-color="blackberry"], html:not(.js):has([data-key="blackberry"]:checked)) .stack [data-key="blackberry"] { opacity: 1; visibility: visible; }
+:is(html.js[data-color="blackberry"], html:not(.js):has([data-key="blackberry"]:checked)) :is(.slide, .thumbs li):not(.cut, :nth-child(3)) { display: none; }
+:is(html.js[data-color="blackberry"], html:not(.js):has([data-key="blackberry"]:checked)) .story-block { height: 0; padding: 0; overflow: clip; visibility: hidden; }
+.wash-olive, :is(html.js[data-color="olive"], html:not(.js):has([data-key="olive"]:checked)) { --wash: #d6d3c7; --wash-light: #e8e4db; }
+:is(html.js[data-color="olive"], html:not(.js):has([data-key="olive"]:checked)) .stack [data-key="olive"] { opacity: 1; visibility: visible; }
+:is(html.js[data-color="olive"], html:not(.js):has([data-key="olive"]:checked)) :is(.slide, .thumbs li):not(.cut, :nth-child(3)) { display: none; }
+:is(html.js[data-color="olive"], html:not(.js):has([data-key="olive"]:checked)) .story-block { height: 0; padding: 0; overflow: clip; visibility: hidden; }
+.wash-red, :is(html.js[data-color="red"], html:not(.js):has([data-key="red"]:checked)) { --wash: #e2c8c6; --wash-light: #eedfda; }
+:is(html.js[data-color="red"], html:not(.js):has([data-key="red"]:checked)) .stack [data-key="red"] { opacity: 1; visibility: visible; }
+:is(html.js[data-color="red"], html:not(.js):has([data-key="red"]:checked)) :is(.slide, .thumbs li):not(.cut, :nth-child(3)) { display: none; }
+:is(html.js[data-color="red"], html:not(.js):has([data-key="red"]:checked)) .story-block { height: 0; padding: 0; overflow: clip; visibility: hidden; }
+.wash-bloom, :is(html.js[data-color="bloom"], html:not(.js):has([data-key="bloom"]:checked)) { --wash: #e4d0d0; --wash-light: #ecd7d8; }
+:is(html.js[data-color="bloom"], html:not(.js):has([data-key="bloom"]:checked)) .stack [data-key="bloom"] { opacity: 1; visibility: visible; }
+:is(html.js[data-color="bloom"], html:not(.js):has([data-key="bloom"]:checked)) :is(.slide, .thumbs li):not(.cut, :nth-child(3)) { display: none; }
+:is(html.js[data-color="bloom"], html:not(.js):has([data-key="bloom"]:checked)) .story-block { height: 0; padding: 0; overflow: clip; visibility: hidden; }
+.wheel-drum li:nth-child(2) { --i: 1; }
+.wheel-drum li:nth-child(3) { --i: 2; }
+.wheel-drum li:nth-child(4) { --i: 3; }
+.wheel-drum li:nth-child(5) { --i: 4; }
+.wheel-drum li:nth-child(6) { --i: 5; }
+.wheel-drum li:nth-child(7) { --i: 6; }
+.wheel-drum li:nth-child(8) { --i: 7; }
+.wheel-drum li:nth-child(9) { --i: 8; }
+.wheel-drum li:nth-child(10) { --i: 9; }
+.wheel-drum li:nth-child(11) { --i: 10; }
+:is(html[data-color="mint"], html:not(.js):has([data-key="mint"]:checked)) :is(.slide, .thumbs li):is(:nth-child(4), :nth-child(5)) { display: none; }

@@ -17,13 +17,6 @@
     for (const end of ["pointerup", "pointercancel"]) addEventListener(end, (e) => { fingers.delete(e.pointerId); x = null; });
   }
 
-  // load and decode a block's pictures before it is reached: no blank view, no stuck frame
-  const warm = (block) => new IntersectionObserver(([entry], watcher) => {
-    if (!entry.isIntersecting) return;
-    watcher.disconnect();
-    $$("img", block).forEach((img) => { img.loading = "eager"; img.decode().catch(() => {}); });
-  }, { rootMargin: "150% 0px" }).observe(block);
-
   /* ---- 1. ring ---- */
   const ring = $("#d3-ring .d3-figures");
   if (ring) {
@@ -111,14 +104,24 @@
   const turn = $("#d3-turn");
   if (turn) {
     const stage = $(".d3-turn-stage", turn), range = $("input", turn), now = $(".d3-now", turn), names = JSON.parse(turn.dataset.views);
+    let near = false, wanted = null;
+    // only the five of the chosen color are fetched, and only when the block is near; the old view stays until the new one can be shown
+    const fetchFive = () => { if (near) $$(`[data-tone="${root.dataset.color}"]`, stage).forEach((img) => { img.loading = "eager"; }); };
+    new IntersectionObserver(([entry], watcher) => { if (entry.isIntersecting) { watcher.disconnect(); near = true; fetchFive(); } }, { rootMargin: "150% 0px" }).observe(turn);
     const show = () => {
-      const key = root.dataset.color;
-      $$("img", stage).forEach((img) => {
-        const on = img.dataset.tone === key && img.dataset.view === range.value;
-        img.classList.toggle("on", on);
-        img.alt = on ? `The top on a woman: ${names[range.value].toLowerCase()}` : "";
-      });
-      now.textContent = names[range.value];
+      const key = root.dataset.color, next = $(`[data-tone="${key}"][data-view="${range.value}"]`, stage);
+      wanted = next;
+      fetchFive();
+      const put = () => {
+        if (wanted !== next) return;
+        $$("img", stage).forEach((img) => {
+          img.classList.toggle("on", img === next);
+          img.alt = img === next ? `The top on a woman: ${names[range.value].toLowerCase()}` : "";
+        });
+      };
+      if (!near || next.complete || !$("img.on", stage)) put();
+      else next.decode().then(put, put);
+      now.textContent = `${names[range.value]} · ${$(`[data-pick="${key}"]`, turn).textContent}`;
       range.setAttribute("aria-valuetext", names[range.value]);
       $$("[data-pick]", turn).forEach((b) => b.setAttribute("aria-pressed", b.dataset.pick === key));
       $("[data-step='-1']", turn).setAttribute("aria-disabled", range.value === "0"); // not `disabled`: that would drop the keyboard focus
@@ -135,6 +138,5 @@
     });
     followers.push(show);
     show();
-    warm(turn);
   }
 })();
