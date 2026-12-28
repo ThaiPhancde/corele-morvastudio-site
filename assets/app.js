@@ -298,7 +298,7 @@
   }
 
   /* ---- depth: what lies under a mouse leans to it. The box is measured on the way in: a leaning one would answer itself ---- */
-  if (matchMedia("(hover: hover) and (pointer: fine)").matches) $$(".card, .slide.cut").forEach((el) => {
+  if (matchMedia("(hover: hover) and (pointer: fine)").matches) $$(".card").forEach((el) => {
     const top = $(".stack", el) || el;
     let box;
     el.addEventListener("pointerenter", () => { box = moving() ? el.getBoundingClientRect() : null; el.classList.toggle("leaning", !!box); });
@@ -345,45 +345,66 @@
     });
   }
 
-  /* ---- home: a magnifier over the fabric photos, from the brand's large originals ---- */
+  /* ---- a magnifier over the fabric photos of the home page and over the top on the product page, from large pictures fetched when it is used ---- */
   const glass = document.createElement("div");
   glass.className = "loupe";
-  const close = $$('.frame img[src*="details_chatvai"]').map((photo) => {
-    const frame = photo.parentNode, button = document.createElement("button"), large = new Image(), ZOOM = 3.2;
-    let on = false, x = 0, y = 0;
+  const larges = {}; // address -> picture
+  const under = $$('.frame img[src*="details_chatvai"]').map((photo) => ({ frame: photo.parentNode, shown: () => photo, name: "Look closer", address: () => photo.src.replace(/HQ003381_details_(chatvai\d)\.webp.*/, "$1-lon.webp") }));
+  const cut = $(".slide.cut");
+  if (cut) {
+    const shown = () => $(`.stack [data-key="${root.dataset.color}"]`, cut);
+    under.push({ frame: cut, shown, name: "Zoom", address: () => `assets/img/ao-${root.dataset.color}.webp` });
+    // a sharp wide screen gets a sharper top, of the chosen color only: the browser decides by its own pixels
+    const sharpen = () => { const img = shown(); if (img && !img.srcset.includes("ao-")) img.srcset += `, assets/img/ao-${img.dataset.key}-1200.webp 1200w`; };
+    sharpen();
+    new MutationObserver(sharpen).observe(root, { attributeFilter: ["data-color"] });
+  }
+  const close = under.map(({ frame, shown, name, address }) => {
+    const button = document.createElement("button"), ZOOM = 3.2;
+    let on = false, held = false, x = 0, y = 0;
     button.type = "button";
     button.className = "look";
     const draw = () => { // the photo covers its frame and drifts in it: what lies under the point is reckoned from where it is now
-      const box = photo.getBoundingClientRect(), scale = Math.max(box.width / photo.naturalWidth, box.height / photo.naturalHeight);
+      const photo = shown(), large = larges[address()], box = photo.getBoundingClientRect(), scale = Math.max(box.width / photo.naturalWidth, box.height / photo.naturalHeight);
       const width = photo.naturalWidth * scale, height = photo.naturalHeight * scale, half = glass.offsetWidth / 2;
       const px = x - box.left + (width - box.width) / 2, py = y - box.top + (height - box.height) / 2;
-      const lift = matchMedia("(pointer: coarse)").matches && on ? half * 0.9 : 0; // above the finger, not under it
-      glass.style.backgroundImage = `url("${large.complete && large.naturalWidth ? large.src : photo.currentSrc || photo.src}")`;
+      const lift = matchMedia("(pointer: coarse)").matches && held ? half * 0.9 : 0; // above the finger, not under it
+      glass.style.backgroundImage = `url("${large?.complete && large.naturalWidth ? large.src : photo.currentSrc || photo.src}")`;
+      glass.style.backgroundColor = getComputedStyle(frame).getPropertyValue("--wash-light"); // what shows beside a cut-out
       glass.style.backgroundSize = `${width * ZOOM}px ${height * ZOOM}px`;
       glass.style.backgroundPosition = `${half - px * ZOOM}px ${half - py * ZOOM}px`;
       const left = Math.min(document.documentElement.clientWidth - 2 * half, Math.max(0, x - half)); // on a phone the glass stays on the screen
-      glass.style.transform = `translate(${matchMedia("(pointer: coarse)").matches ? left : x - half}px,${y - half - lift}px)`;
+      const top = y - half - lift, ceiling = Math.max(0, frame.getBoundingClientRect().top + 4); // and never lies over the page's header
+      glass.style.transform = matchMedia("(pointer: coarse)").matches ? `translate(${left}px,${Math.max(ceiling, top)}px)` : `translate(${x - half}px,${top}px)`;
     };
     const open = () => {
-      if (!large.src) { large.onload = () => { if (glass.classList.contains("on")) draw(); }; large.src = photo.src.replace(/HQ003381_details_(chatvai\d)\.webp.*/, "$1-lon.webp"); }
+      if (!larges[address()]) (larges[address()] = Object.assign(new Image(), { onload: () => { if (glass.classList.contains("on")) draw(); } })).src = address();
       if (!glass.isConnected) document.body.append(glass);
       draw();
       glass.classList.add("on");
     };
+    const edges = () => { // the part of the picture that can be seen
+      const a = frame.getBoundingClientRect(), b = shown().getBoundingClientRect();
+      return { left: Math.max(a.left, b.left), right: Math.min(a.right, b.right), top: Math.max(a.top, b.top), bottom: Math.min(a.bottom, b.bottom) };
+    };
+    const inside = (box, px, py) => [Math.min(box.right, Math.max(box.left, px)), Math.min(box.bottom, Math.max(box.top, py))];
     const set = (state) => {
       on = state;
-      button.textContent = on ? "Done" : "Look closer";
+      held = false; // until a finger is on the picture the glass lies in its middle
+      button.textContent = on ? "Done" : name;
       button.setAttribute("aria-pressed", on);
       frame.classList.toggle("looking", on);
       if (!on) return glass.classList.remove("on");
       const box = frame.getBoundingClientRect();
-      [x, y] = [box.left + box.width / 2, Math.max(box.top, 0) + Math.min(box.height, innerHeight) * 0.45];
+      [x, y] = [box.left + box.width / 2, Math.max(box.top, 0) + Math.min(box.height, innerHeight) * 0.5];
       open();
     };
     const follow = (event) => {
       if (event.target === button || !(on || event.pointerType === "mouse")) return;
-      const box = frame.getBoundingClientRect();
-      [x, y] = [Math.min(box.right, Math.max(box.left, event.clientX)), Math.min(box.bottom, Math.max(box.top, event.clientY))];
+      const box = edges();
+      [x, y] = inside(box, event.clientX, event.clientY);
+      held = on;
+      if (!on && (x !== event.clientX || y !== event.clientY)) return glass.classList.remove("on"); // the mouse is beside the top
       if (glass.classList.contains("on")) draw(); else open();
     };
     for (const type of ["pointerenter", "pointerdown", "pointermove"]) frame.addEventListener(type, follow);
@@ -395,8 +416,7 @@
       if (event.key === "Escape") set(false);
       if (!on || !by) return;
       event.preventDefault();
-      const box = frame.getBoundingClientRect();
-      [x, y] = [Math.min(box.right, Math.max(box.left, x + by[0])), Math.min(box.bottom, Math.max(box.top, y + by[1]))];
+      [x, y] = inside(edges(), x + by[0], y + by[1]);
       draw();
     });
     set(false);
@@ -405,7 +425,7 @@
   });
   if (close.length) {
     addEventListener("pointerdown", (event) => close.forEach((shut) => shut(event)));
-    addEventListener("scroll", () => close.forEach((shut) => shut()), { passive: true }); // the glass stands still on the screen, the photo does not
+    addEventListener("scroll", () => close.forEach((shut) => shut()), { passive: true, capture: true }); // the glass stands still on the screen, the photo does not
   }
 
   /* ---- pause motion: the cloth stands still, as with reduced motion ---- */

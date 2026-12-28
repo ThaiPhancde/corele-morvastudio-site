@@ -813,7 +813,6 @@ html:not(.js) .wheel-steps { display: none; }
 .card { transform: perspective(60rem) rotateX(var(--lean-x, 0deg)) rotateY(var(--lean-y, 0deg)); }
 @media (prefers-reduced-motion: no-preference) {
   .card.leaning { transition: box-shadow .3s, transform .12s linear; }
-  .slide.cut .stack { transform: perspective(70rem) rotateX(var(--lean-x, 0deg)) rotateY(var(--lean-y, 0deg)); transition: transform .25s ease-out; }
   @supports (animation-timeline: view()) {
     .js:not(.still) .wheel-spin { animation: wheel-by-scroll linear both; animation-timeline: view(); }
     @keyframes wheel-by-scroll { from { transform: translateZ(var(--push)) rotateY(calc(var(--side) * 55deg)); } to { transform: translateZ(var(--push)) rotateY(calc(var(--side) * -55deg)); } }
@@ -836,17 +835,17 @@ html:not(.js) .wheel-steps { display: none; }
 .d3-turn .d3-picks [aria-pressed="true"] i { box-shadow: 0 0 0 2px #dfdfdf, 0 0 0 4px var(--ink); }
 .d3-turn-stage { margin-top: 1rem; }
 #d3-turn { scroll-margin-top: 4.5rem; background: #dfdfdf; } /* what the pictures' ground is once webp has rounded it */
-/* ---- the magnifier over the fabric photos (app.js): under a mouse by itself, elsewhere by its button ---- */
+/* ---- the magnifier over the fabric photos and over the top on the product page (app.js): under a mouse by itself, elsewhere by its button ---- */
 .frame:has(.look) { position: relative; }
 .look { position: absolute; left: .875rem; bottom: .875rem; z-index: 2; min-height: 2.75rem; padding: 0 1.125rem; border-radius: 99px; background: rgb(250 246 238 / .9); color: var(--ink); font-size: .9375rem; font-weight: 550; }
 .look[aria-pressed="true"] { background: var(--ink); color: #fff; }
-.frame.looking { touch-action: none; }
+:is(.frame, .slide).looking { touch-action: none; }
 .loupe { position: fixed; left: 0; top: 0; z-index: 30; width: 13rem; height: 13rem; border-radius: 50%; background: #dfe8f0 no-repeat; box-shadow: 0 0 0 2px #fff, 0 0 0 3px rgb(35 29 25 / .35), 0 1.25rem 3rem rgb(35 29 25 / .35); pointer-events: none; opacity: 0; transition: opacity .2s; }
 .loupe.on { opacity: 1; }
 .look { border: 1px solid rgb(35 29 25 / .22); box-shadow: 0 .25rem .75rem rgb(35 29 25 / .12); }
-@media (max-width: 799px) { .loupe { width: 11rem; height: 11rem; } }
+@media (max-width: 799px) { .loupe { width: 11rem; height: 11rem; } .page-product .loupe { width: 9rem; height: 9rem; } }
 @media (hover: hover) and (pointer: fine) {
-  .frame:has(.look) { cursor: zoom-in; }
+  .frame:has(.look), .slide.cut .stack { cursor: zoom-in; }
   .look:not(:focus-visible, [aria-pressed="true"]) { clip-path: inset(50%); } /* the mouse needs no button; the keyboard still finds it */
 }
 .js .d3-turn-stage img[loading="lazy"]:not(.on) { display: none; } /* a lazy picture without a box is not fetched: khoi.js asks for the five of the chosen color */
@@ -881,11 +880,11 @@ html:not(.js) .wheel-steps { display: none; }
 :is(html.js[data-color="cerise"], html:not(.js):has([data-key="cerise"]:checked)) .story-block { height: 0; padding: 0; overflow: clip; visibility: hidden; }
 .wash-vanilla, :is(html.js[data-color="vanilla"], html:not(.js):has([data-key="vanilla"]:checked)) { --wash: #e5dcbd; --wash-light: #eee4c4; }
 :is(html.js[data-color="vanilla"], html:not(.js):has([data-key="vanilla"]:checked)) .stack [data-key="vanilla"] { opacity: 1; visibility: visible; }
-:is(html.js[data-color="vanilla"], html:not(.js):has([data-key="vanilla"]:checked)) :is(.slide, .thumbs li):not(.cut, :nth-child(3), :nth-child(4), :nth-child(5)) { display: none; }
+:is(html.js[data-color="vanilla"], html:not(.js):has([data-key="vanilla"]:checked)) :is(.slide, .thumbs li):not(.cut, :nth-child(3), :nth-child(4), :nth-child(5), :nth-child(6)) { display: none; }
 :is(html.js[data-color="vanilla"], html:not(.js):has([data-key="vanilla"]:checked)) .story-block { height: 0; padding: 0; overflow: clip; visibility: hidden; }
 .wash-blackberry, :is(html.js[data-color="blackberry"], html:not(.js):has([data-key="blackberry"]:checked)) { --wash: #d4cdcb; --wash-light: #e7e1dc; }
 :is(html.js[data-color="blackberry"], html:not(.js):has([data-key="blackberry"]:checked)) .stack [data-key="blackberry"] { opacity: 1; visibility: visible; }
-:is(html.js[data-color="blackberry"], html:not(.js):has([data-key="blackberry"]:checked)) :is(.slide, .thumbs li):not(.cut, :nth-child(3)) { display: none; }
+:is(html.js[data-color="blackberry"], html:not(.js):has([data-key="blackberry"]:checked)) :is(.slide, .thumbs li):not(.cut, :nth-child(3), :nth-child(5), :nth-child(6)) { display: none; }
 :is(html.js[data-color="blackberry"], html:not(.js):has([data-key="blackberry"]:checked)) .story-block { height: 0; padding: 0; overflow: clip; visibility: hidden; }
 .wash-olive, :is(html.js[data-color="olive"], html:not(.js):has([data-key="olive"]:checked)) { --wash: #d6d3c7; --wash-light: #e8e4db; }
 :is(html.js[data-color="olive"], html:not(.js):has([data-key="olive"]:checked)) .stack [data-key="olive"] { opacity: 1; visibility: visible; }
@@ -897,7 +896,7 @@ html:not(.js) .wheel-steps { display: none; }
 :is(html.js[data-color="red"], html:not(.js):has([data-key="red"]:checked)) .story-block { height: 0; padding: 0; overflow: clip; visibility: hidden; }
 .wash-bloom, :is(html.js[data-color="bloom"], html:not(.js):has([data-key="bloom"]:checked)) { --wash: #e4d0d0; --wash-light: #ecd7d8; }
 :is(html.js[data-color="bloom"], html:not(.js):has([data-key="bloom"]:checked)) .stack [data-key="bloom"] { opacity: 1; visibility: visible; }
-:is(html.js[data-color="bloom"], html:not(.js):has([data-key="bloom"]:checked)) :is(.slide, .thumbs li):not(.cut, :nth-child(3)) { display: none; }
+:is(html.js[data-color="bloom"], html:not(.js):has([data-key="bloom"]:checked)) :is(.slide, .thumbs li):not(.cut, :nth-child(3), :nth-child(6), :nth-child(7)) { display: none; }
 :is(html.js[data-color="bloom"], html:not(.js):has([data-key="bloom"]:checked)) .story-block { height: 0; padding: 0; overflow: clip; visibility: hidden; }
 .wheel-drum li:nth-child(2) { --i: 1; }
 .wheel-drum li:nth-child(3) { --i: 2; }
@@ -909,4 +908,6 @@ html:not(.js) .wheel-steps { display: none; }
 .wheel-drum li:nth-child(9) { --i: 8; }
 .wheel-drum li:nth-child(10) { --i: 9; }
 .wheel-drum li:nth-child(11) { --i: 10; }
-:is(html[data-color="mint"], html:not(.js):has([data-key="mint"]:checked)) :is(.slide, .thumbs li):is(:nth-child(4), :nth-child(5)) { display: none; }
+:is(html[data-color="black"], html:not(.js):has([data-key="black"]:checked)) :is(.slide, .thumbs li):is(:nth-child(6), :nth-child(7)) { display: none; }
+:is(html[data-color="mint"], html:not(.js):has([data-key="mint"]:checked)) :is(.slide, .thumbs li):is(:nth-child(4), :nth-child(5), :nth-child(6), :nth-child(7)) { display: none; }
+:is(html[data-color="blue"], html:not(.js):has([data-key="blue"]:checked)) :is(.slide, .thumbs li):is(:nth-child(6), :nth-child(7)) { display: none; }
