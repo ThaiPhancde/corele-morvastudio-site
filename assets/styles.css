@@ -817,12 +817,17 @@ html:not(.js) .wheel-steps { display: none; }
   @supports (animation-timeline: view()) {
     .js:not(.still) .wheel-spin { animation: wheel-by-scroll linear both; animation-timeline: view(); }
     @keyframes wheel-by-scroll { from { transform: translateZ(var(--push)) rotateY(calc(var(--side) * 55deg)); } to { transform: translateZ(var(--push)) rotateY(calc(var(--side) * -55deg)); } }
-    /* takes the place of the plain rise in styles.css: the cards swing up from lying down */
-    @keyframes rise { from { transform: perspective(50rem) translateY(3rem) rotateX(-32deg); } } /* no fading: the color shown is the product's own from the first moment */
-    .cards li { transform-origin: 50% 100%; }
+    /* takes the place of the plain rise in styles.css: a card stays where it is, so it never lies over the name and price above it;
+       only its picture settles to size, inside its own frame. No fading: the color shown is the product's own from the first moment */
+    .js .cards li { animation: none; }
+    .card-top { overflow: clip; }
+    .js .card-top img { animation: settle linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+    @keyframes settle { from { transform: scale(1.16); } }
+    /* the opening words keep their full color and move less than the room under them (2rem), so the price button never slides under the dark strip */
+    @keyframes leave { to { transform: translateY(1.75rem); } }
   }
 }
-.cards-band { overflow-x: clip; } /* a card swinging up is wider than its place */
+.cards-band { overflow-x: clip; } /* a card leaning to the mouse is a little wider than its place */
 /* ---- five views: every color to pick, as the round swatches of the buy box ---- */
 .d3-turn .d3-picks { gap: .25rem; max-width: 18rem; }
 .d3-turn .d3-picks button { width: 2.75rem; padding: 0; justify-content: center; border: 0; }
