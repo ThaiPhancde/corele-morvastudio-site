@@ -71,7 +71,7 @@
 
   /* ---- the order: lines of { color (its key), size, qty }, first picked first ---- */
   // <order math> also run by thu-gio.mjs. The Sheet counts the money again: here it is only shown
-  const each = (count) => prices[Math.min(count, prices.length) - 1];
+  const money = (usd) => `$${usd.toFixed(2)}`; // prices[n - 1] is what n tops cost together
   const tops = (list) => list.reduce((sum, line) => sum + line.qty, 0);
   const tidy = (list) => { // same color and size is one line, unknown ones go, never more than max tops
     const out = [];
@@ -84,7 +84,7 @@
   };
   const sum = (list) => {
     const n = tops(list);
-    return n === 1 ? `1 top · $${each(1)} + $${ship} shipping · $${each(1) + ship} total` : `${n} tops · $${each(n)} each · $${n * each(n)} total, shipping free`;
+    return n === 1 ? `1 top · ${money(prices[0])} + $${ship} shipping · ${money(prices[0] + ship)} total` : `${n} tops · ${money(prices[n - 1])} total, shipping free`;
   };
   // </order math>
   const stored = (text) => { try { return tidy(JSON.parse(text)); } catch { return []; } };
